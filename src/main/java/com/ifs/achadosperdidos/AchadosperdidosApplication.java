@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class AchadosperdidosApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(AchadosperdidosApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(AchadosperdidosApplication.class, args);
+    }
 
 }
