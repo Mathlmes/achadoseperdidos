@@ -19,6 +19,8 @@ public record ItemResponseDTO(
         String telefoneContato,
         String imagemUrl,
         String observacao,
+        Long usuarioId,
+        String usuarioNome,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {

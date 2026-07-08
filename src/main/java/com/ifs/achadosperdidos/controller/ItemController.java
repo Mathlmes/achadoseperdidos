@@ -5,12 +5,14 @@ import com.ifs.achadosperdidos.dto.ItemResponseDTO;
 import com.ifs.achadosperdidos.model.CategoriaItem;
 import com.ifs.achadosperdidos.model.StatusItem;
 import com.ifs.achadosperdidos.model.TipoItem;
+import com.ifs.achadosperdidos.model.Usuario;
 import com.ifs.achadosperdidos.service.ItemService;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -30,8 +32,11 @@ public class ItemController {
     private final ItemService itemService;
 
     @PostMapping
-    public ResponseEntity<ItemResponseDTO> criar(@Valid @RequestBody ItemRequestDTO dto) {
-        ItemResponseDTO itemCriado = itemService.criar(dto);
+    public ResponseEntity<ItemResponseDTO> criar(
+            @Valid @RequestBody ItemRequestDTO dto,
+            @AuthenticationPrincipal Usuario usuarioLogado
+    ) {
+        ItemResponseDTO itemCriado = itemService.criar(dto, usuarioLogado);
         return ResponseEntity
                 .created(URI.create("/api/itens/" + itemCriado.id()))
                 .body(itemCriado);
@@ -60,9 +65,10 @@ public class ItemController {
     @PutMapping("/{id}")
     public ResponseEntity<ItemResponseDTO> atualizar(
             @PathVariable Long id,
-            @Valid @RequestBody ItemRequestDTO dto
+            @Valid @RequestBody ItemRequestDTO dto,
+            @AuthenticationPrincipal Usuario usuarioLogado
     ) {
-        return ResponseEntity.ok(itemService.atualizar(id, dto));
+        return ResponseEntity.ok(itemService.atualizar(id, dto, usuarioLogado));
     }
 
     @DeleteMapping("/{id}")

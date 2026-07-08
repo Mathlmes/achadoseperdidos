@@ -37,6 +37,8 @@ public class ItemMapper {
                 item.getTelefoneContato(),
                 item.getImagemUrl(),
                 item.getObservacao(),
+                item.getUsuario() == null ? null : item.getUsuario().getId(),
+                item.getUsuario() == null ? null : item.getUsuario().getNome(),
                 item.getCreatedAt(),
                 item.getUpdatedAt()
         );
